@@ -47,7 +47,14 @@ export default function App() {
       return;
     }
     setResults(outcome.results);
+  };
 
+  const reset = () => {
+    setVoltage('');
+    setCurrent('');
+    setResistance('');
+    setPower('');
+    clearFeedback();
   };
 
   const fields = [
@@ -92,10 +99,12 @@ export default function App() {
               <TextInput
                 accessibilityLabel={`${field.label} in ${field.unit}`}
                 keyboardType="decimal-pad"
+                maxLength={12}
                 onChangeText={(text) => {
                   field.change(text);
                   clearFeedback();
                 }}
+                onSubmitEditing={calculate}
                 placeholder="Leave blank to solve"
                 placeholderTextColor="#9AA6B5"
                 style={styles.input}
@@ -104,14 +113,23 @@ export default function App() {
             </View>
           ))}
 
-          <Pressable
-            accessibilityRole="button"
-            onPress={calculate}
-            style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
-          >
-            <Text style={styles.buttonText}>Calculate</Text>
-            <Text style={styles.buttonArrow}>→</Text>
-          </Pressable>
+          <View style={styles.actions}>
+            <Pressable
+              accessibilityRole="button"
+              onPress={reset}
+              style={({ pressed }) => [styles.secondaryButton, pressed && styles.secondaryButtonPressed]}
+            >
+              <Text style={styles.secondaryButtonText}>Clear</Text>
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              onPress={calculate}
+              style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
+            >
+              <Text style={styles.buttonText}>Calculate</Text>
+              <Text style={styles.buttonArrow}>→</Text>
+            </Pressable>
+          </View>
 
           {error ? (
             <Text accessibilityLiveRegion="polite" style={styles.error}>
@@ -268,13 +286,34 @@ const styles = StyleSheet.create({
     paddingHorizontal: 13,
     paddingVertical: 12,
   },
+  actions: {
+    flexDirection: 'row',
+    gap: 10,
+    marginTop: 8,
+  },
+  secondaryButton: {
+    alignItems: 'center',
+    borderColor: '#D4DEE8',
+    borderRadius: 12,
+    borderWidth: 1,
+    justifyContent: 'center',
+    paddingHorizontal: 16,
+  },
+  secondaryButtonPressed: {
+    backgroundColor: '#EDF2F6',
+  },
+  secondaryButtonText: {
+    color: '#526276',
+    fontSize: 14,
+    fontWeight: '800',
+  },
   button: {
     alignItems: 'center',
     backgroundColor: '#147F79',
     borderRadius: 12,
     flexDirection: 'row',
     justifyContent: 'center',
-    marginTop: 8,
+    flex: 1,
     paddingHorizontal: 18,
     paddingVertical: 15,
   },

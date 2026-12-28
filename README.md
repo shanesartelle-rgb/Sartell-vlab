@@ -4,6 +4,9 @@ A mobile engineering-analysis prototype. The first version is a DC Ohm's law
 and power calculator: enter any two of voltage, current, resistance, and power
 to solve for the remaining two.
 
+The app includes staged-result feedback, input validation, a clear/reset action,
+and accessible field labels for the four circuit values.
+
 ## Run locally
 
 1. Install Node.js and npm.
