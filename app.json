@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "Sartell vlab",
+    "slug": "sartell-vlab",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light"
+  }
+}
